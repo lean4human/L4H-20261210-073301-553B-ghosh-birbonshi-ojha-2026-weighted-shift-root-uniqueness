@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073301-553B-ghosh-birbonshi-ojha-2026-weighted-shift-root-uniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For real numbers $s,t,q$ with $s>0$, $t>0$ and $0<q<1$, define the real polynomial\n\n$$\n\\begin{aligned}\ng(z)={}&tq^7z^8+q^6(tq-1)z^7+3q^5(q-s)z^6+5q^4(sq-1)z^5\\\\\n       &+q^3(7q-9t)z^4+7q^2(tq-1)z^3+5q(q-s)z^2+3(sq-1)z+1.\n\\end{aligned}\n$$\n\nDoes $g$ have exactly one real zero in $\\left(\\frac{1}{3},1\\right)$ for every such triple $(s,t,q)$?",
+          "title": "Root Uniqueness for a Weighted-Shift Polynomial (Ghosh–Birbonshi–Ojha, Open Question 1)",
+          "value": "The polynomial is the numerator of the derivative of the function in (2.1). With Theorem 2.12 and the endpoint value on p. 9, a positive answer identifies the unique maximizer that determines the lower bound in Theorem 2.2(a)."
+        },
+        "zh": {
+          "statement": "给定实数 $s,t,q$，满足 $s>0$、$t>0$ 和 $0<q<1$，定义实系数多项式\n\n$$\n\\begin{aligned}\ng(z)={}&tq^7z^8+q^6(tq-1)z^7+3q^5(q-s)z^6+5q^4(sq-1)z^5\\\\\n       &+q^3(7q-9t)z^4+7q^2(tq-1)z^3+5q(q-s)z^2+3(sq-1)z+1.\n\\end{aligned}\n$$\n\n对于每组这样的 $(s,t,q)$，$g$ 在 $\\left(\\frac{1}{3},1\\right)$ 内是否恰有一个实根？",
+          "title": "加权移位多项式的根唯一性（Ghosh、Birbonshi 与 Ojha 的开放问题 1）",
+          "value": "该多项式是式 (2.1) 所定义函数的导数分子。若答案为是，结合定理 2.12 与第 9 页给出的端点值，即可确定该函数有唯一的最大值点，由此确定定理 2.2(a) 中的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arobinda Ghosh",
+          "Riddhick Birbonshi",
+          "Sarita Ojha"
+        ],
+        "locator": "§2, Open question 1, p. 10. The polynomial is defined in (2.2), p. 5.",
+        "path": "README.md",
+        "prior_credit": "Ghosh, Birbonshi and Ojha establish uniqueness in Case 1 in Theorem 2.5 (p. 6), and establish existence in the required interval for all admissible parameters (pp. 9–10). The cited TrureTuring theorem proves existence and uniqueness in the required interval for all real parameters in Open question 1.",
+        "revision": "dfd0267ecb29a45f2cc132e27827a2edb4022ba8",
+        "sha256": "e1be80189235ee3791586b4e12c8704fb13432261a356dd37ace9101b0f4fbea"
+      },
+      "state": "preparing",
+      "target_digest": "33b0f7626b389c5faea05f1938bb73b2e06e47f5d52f4407fc06925742d5ae0e"
+    }
+  }
 }
