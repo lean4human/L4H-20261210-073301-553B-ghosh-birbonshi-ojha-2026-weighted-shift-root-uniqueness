@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real numbers $s,t,q$ with $s>0$, $t>0$ and $0<q<1$, define the real polynomial",
+      "id": "real-parameters",
+      "lean_fragment": "∀ s t q : ℝ, 0 < s → 0 < t → 0 < q → q < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\ng(z)={}&tq^7z^8+q^6(tq-1)z^7+3q^5(q-s)z^6+5q^4(sq-1)z^5\\\\\n       &+q^3(7q-9t)z^4+7q^2(tq-1)z^3+5q(q-s)z^2+3(sq-1)z+1.\n\\end{aligned}\n$$",
+      "id": "polynomial",
+      "lean_fragment": "  t * q^7 * z^8 + q^6 * (t * q - 1) * z^7 + 3 * q^5 * (q - s) * z^6\n    + 5 * q^4 * (s * q - 1) * z^5 + q^3 * (7 * q - 9 * t) * z^4\n    + 7 * q^2 * (t * q - 1) * z^3 + 5 * q * (q - s) * z^2\n    + 3 * (s * q - 1) * z + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $g$ have exactly one real zero in $\\left(\\frac{1}{3},1\\right)$ for every such triple $(s,t,q)$?",
+      "id": "unique-real-zero",
+      "lean_fragment": "∃! z : ℝ, (1 / 3 : ℝ) < z ∧ z < 1 ∧ ghoshWeightedShiftPolynomial s t q z = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dfd0267ecb29a45f2cc132e27827a2edb4022ba8",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses Open question 1 as a universally quantified scalar proposition. For every admissible real triple, it requires exactly one real zero of the displayed polynomial in the strict interval (1/3,1).",
+      "credit": "Arobinda Ghosh, Riddhick Birbonshi and Sarita Ojha pose Open question 1 and prove existence in the required interval and uniqueness in Case 1. The linked TrureTuring declaration supplies the full real-parameter proof.",
+      "motivation": "Theorem 2.2(a) uses the supremum of the function f in (2.1) as a lower bound for the numerical radius. The derivative on (0,1) has g from (2.2) as numerator. The endpoint signs and Theorem 2.12 locate the interior zero whose uniqueness would identify the maximizer.",
+      "statement": "For real numbers $s,t,q$ with $s>0$, $t>0$ and $0<q<1$, define the real polynomial\n\n$$\n\\begin{aligned}\ng(z)={}&tq^7z^8+q^6(tq-1)z^7+3q^5(q-s)z^6+5q^4(sq-1)z^5\\\\\n       &+q^3(7q-9t)z^4+7q^2(tq-1)z^3+5q(q-s)z^2+3(sq-1)z+1.\n\\end{aligned}\n$$\n\nDoes $g$ have exactly one real zero in $\\left(\\frac{1}{3},1\\right)$ for every such triple $(s,t,q)$?",
+      "title": "Root Uniqueness for a Weighted-Shift Polynomial (Ghosh–Birbonshi–Ojha, Open Question 1)"
+    },
+    "zh": {
+      "contribution": "将论文开放问题 1 写成全称量化的实多项式命题。每组满足条件的实参数都须使所列多项式在开区间 (1/3,1) 内恰有一个实零点。",
+      "credit": "Arobinda Ghosh、Riddhick Birbonshi 和 Sarita Ojha 提出开放问题 1，证明区间内存在根，并在情形 1 中证明唯一性。完整实参数命题由所引 TrureTuring 声明证明。",
+      "motivation": "论文定理 2.2(a) 用式 (2.1) 中函数 f 的上确界给出数值半径下界。式 (2.2) 的 g 是 f 在 (0,1) 内的导数分子。结合论文给出的端点符号和定理 2.12，根的唯一性可确定 f 的最大值点。",
+      "statement": "给定实数 $s,t,q$，满足 $s>0$、$t>0$ 和 $0<q<1$，定义实系数多项式\n\n$$\n\\begin{aligned}\ng(z)={}&tq^7z^8+q^6(tq-1)z^7+3q^5(q-s)z^6+5q^4(sq-1)z^5\\\\\n       &+q^3(7q-9t)z^4+7q^2(tq-1)z^3+5q(q-s)z^2+3(sq-1)z+1.\n\\end{aligned}\n$$\n\n对于每组这样的 $(s,t,q)$，$g$ 在 $\\left(\\frac{1}{3},1\\right)$ 内是否恰有一个实根？",
+      "title": "加权移位多项式的根唯一性（Ghosh、Birbonshi 与 Ojha 的开放问题 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-073301-553B-ghosh-birbonshi-ojha-2026-weighted-shift-root-uniqueness",
+  "review_scope": {
+    "boundary_cases": "The premises exclude s = 0, t = 0 and q at either endpoint. The root predicate excludes z = 1/3 and z = 1 and includes parameters at the Case 1 subdivision boundaries when the original premises hold.",
+    "correspondence": {
+      "conclusion": "For every triple under those premises, the target requires exactly one real z satisfying both strict bounds and g(s,t,q,z) = 0.",
+      "correspondence": "The frozen README supplies the real parameters, explicit polynomial and unique real root question. Lean implements these through binders, a real-valued helper and a single ExistsUnique predicate.",
+      "definitions": "The display and Lean definition agree with (2.2) term by term, including the degree-eight leading term tq^7z^8 and the constant 1.",
+      "hypotheses": "The target uses the real ordered field and the four strict premises 0 < s, 0 < t, 0 < q and q < 1.",
+      "reviewer": "site-review-rU9dDdqUxInXkbCG3KcWbMbaLdm17EkH7xbCo03Iqrk",
+      "scope": "The numbered question ranges over the full real domain. Case 1, the diagonal s = t and the operator computations in §3 have their own stated scopes.",
+      "source_statement": "The numbered question in §2, p. 10 of arXiv:2608.17486v1 asks whether the polynomial in (2.2), p. 5 has a unique root in (1/3,1) for all s,t > 0 and 0 < q < 1."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the polynomial explicitly. The question about its zeros is self-contained in real arithmetic.",
+    "domains": "The parameters s,t,q and the root z are all real. The power exponents in the polynomial are fixed natural numerals.",
+    "nonvacuity": "The real triple s = t = 1 and q = 1/2 satisfies every parameter premise. The body requires existence of a root as well as uniqueness.",
+    "preparer": "site-publication-dfd0267ecb29a45f2cc132e27827a2edb4022ba8",
+    "reviewer": "site-review-rU9dDdqUxInXkbCG3KcWbMbaLdm17EkH7xbCo03Iqrk",
+    "source_sha256": "e1be80189235ee3791586b4e12c8704fb13432261a356dd37ace9101b0f4fbea",
+    "target_digest": "33b0f7626b389c5faea05f1938bb73b2e06e47f5d52f4407fc06925742d5ae0e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arobinda Ghosh",
+      "Riddhick Birbonshi",
+      "Sarita Ojha"
+    ],
+    "locator": "§2, Open question 1, p. 10. The polynomial is defined in (2.2), p. 5.",
+    "path": "README.md",
+    "prior_credit": "Ghosh, Birbonshi and Ojha establish uniqueness in Case 1 in Theorem 2.5 (p. 6), and establish existence in the required interval for all admissible parameters (pp. 9–10). The cited TrureTuring theorem proves existence and uniqueness in the required interval for all real parameters in Open question 1.",
+    "revision": "dfd0267ecb29a45f2cc132e27827a2edb4022ba8",
+    "sha256": "e1be80189235ee3791586b4e12c8704fb13432261a356dd37ace9101b0f4fbea"
+  },
+  "source_digest": "e1be80189235ee3791586b4e12c8704fb13432261a356dd37ace9101b0f4fbea",
+  "sources": {
+    "README.md": {
+      "sha256": "e1be80189235ee3791586b4e12c8704fb13432261a356dd37ace9101b0f4fbea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ghoshWeightedShiftPolynomial (s t q z : ℝ) : ℝ :=\n  t * q^7 * z^8 + q^6 * (t * q - 1) * z^7 + 3 * q^5 * (q - s) * z^6\n    + 5 * q^4 * (s * q - 1) * z^5 + q^3 * (7 * q - 9 * t) * z^4\n    + 7 * q^2 * (t * q - 1) * z^3 + 5 * q * (q - s) * z^2\n    + 3 * (s * q - 1) * z + 1\n\ndef wishpool_target_prop : Prop :=\n  ∀ s t q : ℝ, 0 < s → 0 < t → 0 < q → q < 1 →\n    ∃! z : ℝ, (1 / 3 : ℝ) < z ∧ z < 1 ∧ ghoshWeightedShiftPolynomial s t q z = 0\n",
+    "state": "preparing",
+    "target_digest": "33b0f7626b389c5faea05f1938bb73b2e06e47f5d52f4407fc06925742d5ae0e"
+  },
+  "target_id": "proposition"
+}

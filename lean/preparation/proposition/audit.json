@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict comparisons exclude s = 0 and t = 0 and both endpoint choices q = 0 and q = 1. Positive case thresholds q and 1/q for s or t remain in scope.",
+      "clause": "real-parameters",
+      "conclusion": "The assumptions imply the subsequent unique-root proposition for the particular triple bound by the source question and Lean.",
+      "definitions": "The Lean binder type ℝ is the ordered field used for s,t,q in the README and in the scalar domain of (1.3) and Open question 1.",
+      "dependencies": "The domain and its inequalities use Mathlib real numbers and their order. The weighted shift supplies the background for the scalar question.",
+      "hypotheses": "The text s>0, t>0 and 0<q<1 gives Lean the premises 0 < s, 0 < t, 0 < q and q < 1 in that order.",
+      "nonvacuity": "The values s = 1, t = 1 and q = 1/2 meet all four strict inequalities, so the admissible domain is inhabited.",
+      "quantifiers": "Every real triple s,t,q is bound universally before the four antecedents. Each admissible triple is subject to the root conclusion.",
+      "scope_and_credit": "Ghosh, Birbonshi and Ojha give this full domain in the numbered question. Their Case 1 theorem adds q < s,t < 1/q for that separate result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For admissible t and q the leading coefficient t*q^7 is strictly positive, so the degree stays eight even when some middle coefficients vanish.",
+      "clause": "polynomial",
+      "conclusion": "Evaluating the displayed polynomial and requiring g(z) = 0 gives the final conjunct ghoshWeightedShiftPolynomial s t q z = 0.",
+      "definitions": "All nine terms of (2.2) match the Lean helper from t*q^7*z^8 through 3*(s*q - 1)*z + 1, including q^3*(7*q - 9*t)*z^4.",
+      "dependencies": "The frozen helper spells out equation (2.2) in real arithmetic. The derivative of (2.1) explains its origin in §2.",
+      "hypotheses": "The helper is defined by real addition, subtraction, multiplication and fixed nonnegative integer powers for every real input. The target imposes the source parameter conditions.",
+      "nonvacuity": "The displayed expression is defined at every test point z and takes value 1 at z = 0. Its leading coefficient is positive on the admissible domain.",
+      "quantifiers": "The helper takes four real arguments in the order s,t,q,z. The conclusion holds the first three fixed and tests a real candidate z.",
+      "scope_and_credit": "Equation (2.2) on p. 5 is the authors’ definition of g. Section 3 studies a separate entire function for the numerical radius.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real fraction (1 / 3 : ℝ) is the left endpoint. Both comparisons are strict, and the interval admits interior points such as z = 1/2.",
+      "clause": "unique-real-zero",
+      "conclusion": "ExistsUnique asserts that a real zero in the interval exists and that every real zero in that interval equals it. The proposition is taken in the affirmative direction.",
+      "definitions": "A zero satisfies the equation ghoshWeightedShiftPolynomial s t q z = 0. The interval is represented by the strict conjunction (1 / 3 : ℝ) < z and z < 1.",
+      "dependencies": "The target depends on the explicit polynomial, real order and ExistsUnique. The proof wrapper applies the pinned TrureTuring theorem after unfolding the two polynomial definitions.",
+      "hypotheses": "Each instance uses s,t > 0 and 0 < q < 1 exactly as in the preceding source sentence and Lean antecedents. The interval bounds apply to the root witness.",
+      "nonvacuity": "The interval contains 1/2. More specifically, the paper gives g(1/3) > 0 and g(1) < 0, so continuity supplies existence in the required interval.",
+      "quantifiers": "The README question applies to every admissible triple. Lean places ∃! z : ℝ within the scope of those universal binders and antecedents.",
+      "scope_and_credit": "The paper asks the full question on p. 10, proves existence on pp. 9–10 and gives restricted uniqueness on p. 6. The fixed TrureTuring theorem proves the full conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e1c379820c08038905ea9c2f561f34a7b3856070f185ad2d8caf9f12b9d8aa4",
+  "repository": "lean4human/L4H-20261210-073301-553B-ghosh-birbonshi-ojha-2026-weighted-shift-root-uniqueness",
+  "reviewer_operation": "site-review-rU9dDdqUxInXkbCG3KcWbMbaLdm17EkH7xbCo03Iqrk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three frozen README excerpts cover the real parameter domain with all four strict inequalities, the complete polynomial (2.2) on p. 5, and the existence and uniqueness of a real zero in the strict interval from Open question 1 on p. 10. The three frozen Lean fragments encode those same obligations. The p. 3 introduction previews the numbered question. The p. 6 theorem treats Case 1, p. 7 discusses the diagonal s = t, and pp. 9–10 locate roots. Section 3 develops the numerical-radius formula and worked examples. The numbered question is one scalar proposition with a unique-existence conclusion.",
+  "source_digest": "e1be80189235ee3791586b4e12c8704fb13432261a356dd37ace9101b0f4fbea",
+  "target_id": "proposition"
+}
